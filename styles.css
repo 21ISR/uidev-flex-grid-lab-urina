@@ -17,13 +17,18 @@ body {
     border: 2px solid #000;
     background: #fff;
     display: grid;
-    
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: 0.5fr 6fr 0.5fr;
 }
 
 /* Хедер (флекс) */
 .header {
     background: #ddd;
     padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    grid-column: 1/span 2;
+    align-items: center;
 }
 
 /* Боковое меню чатов */
@@ -36,6 +41,8 @@ body {
 .chat-window {
     background: #fff;
     padding: 10px;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Сообщения */
@@ -44,6 +51,9 @@ body {
     background: #eaeaea;
     padding: 10px;
     margin-bottom: 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Отдельное сообщение */
@@ -51,6 +61,15 @@ body {
     background: #cce5ff;
     padding: 5px;
     border-radius: 5px;
+    display: flex;
+}
+
+.message:first-child {
+    align-self: flex-start;
+}
+
+.message:last-child {
+    align-self: flex-end;
 }
 
 /* Поле ввода */
@@ -64,6 +83,8 @@ body {
     background: #ddd;
     padding: 10px;
     text-align: center;
+    display: grid;
+    grid-column: 1/span 2;
 }
 
 ul {
